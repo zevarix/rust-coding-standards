@@ -1,0 +1,55 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zevarix.com/#organization",
+      "name": "Zevarix Studios",
+      "url": "https://zevarix.com/",
+      "description": "Independent software studio creating games, developer tools, and AI systems.",
+      "sameAs": ["https://github.com/Zevarix-Studios"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://rcs.zevarix.com/about/#publisher",
+      "name": "Peder Klockmann",
+      "alternateName": "Zevarix",
+      "url": "https://rcs.zevarix.com/about/",
+      "sameAs": ["https://github.com/zevarix"],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "technical support",
+        "url": "https://github.com/zevarix/rust-coding-standards/issues"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://rcs.zevarix.com/#website",
+      "name": "Zevarix RCS",
+      "alternateName": "Rust Coding Standards",
+      "url": "https://rcs.zevarix.com/",
+      "inLanguage": "en",
+      "publisher": {"@id": "https://rcs.zevarix.com/about/#publisher"}
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://rcs.zevarix.com/#homepage",
+      "name": "Rust Coding Standards for Humans and AI Agents",
+      "url": "https://rcs.zevarix.com/",
+      "isPartOf": {"@id": "https://rcs.zevarix.com/#website"},
+      "mainEntity": {"@id": "https://rcs.zevarix.com/standards/#rulebook"}
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://rcs.zevarix.com/standards/#rulebook",
+      "name": "Rust Coding Standards rulebook",
+      "url": "https://rcs.zevarix.com/standards/",
+      "description": "Scoped Rust engineering rules for correctness, performance, maintainability, safety, and testing.",
+      "author": {"@id": "https://rcs.zevarix.com/about/#publisher"},
+      "inLanguage": "en",
+      "isPartOf": {"@id": "https://rcs.zevarix.com/#website"}
+    }
+  ]
+}
+</script>

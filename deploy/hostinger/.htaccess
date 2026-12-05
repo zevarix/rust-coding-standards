@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteRule ^(?:index\.html)?$ index.php [L]
+
+AddType text/markdown .md
+ErrorDocument 404 /404.html
+
+<Files "server-card.json">
+  Header set Access-Control-Allow-Origin "*"
+</Files>

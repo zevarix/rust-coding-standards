@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.canonical_url == config.site_url %}
+    {% include "partials/rcs-schema.html" %}
+    <script type="module" src="{{ 'javascripts/rcs-webmcp.js' | url }}"></script>
+  {% endif %}
+{% endblock %}
