@@ -99,4 +99,6 @@ No. It builds on the [Rust Style Guide](https://doc.rust-lang.org/style-guide/),
 
 Use the [adoption guide](adoption.md) to choose latest `main` or a fixed revision and record which rules apply to your project. To propose a change, see [contributing](contributing.md).
 
+See [About RCS](about.md), [Contact](contact.md), the [Privacy policy](privacy.md), and the [Terms of service](terms.md).
+
 Original RCS guidelines, code examples and the Forge crab mark are **MIT OR Apache-2.0**, Copyright (c) 2026 Peder Klockmann (Zevarix); the authored **Forge CSS and homepage theme** remain rights reserved. See [Licensing and reuse](licensing.md). The crab mark is not official Rust branding.

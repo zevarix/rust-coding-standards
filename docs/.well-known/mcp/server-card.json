@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "protocolVersion": "2025-11-25",
+  "serverInfo": {
+    "name": "rcs-readonly",
+    "title": "Zevarix RCS",
+    "version": "0.1.0"
+  },
+  "description": "Read-only access to the Zevarix Rust Coding Standards rule catalog and guidance.",
+  "documentationUrl": "https://rcs.zevarix.com/skills/#read-only-mcp-rule-retrieval-live",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://rcsmcp.zevarix.com/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": true
+    }
+  },
+  "authentication": {
+    "required": false
+  },
+  "tools": [
+    "dynamic"
+  ]
+}

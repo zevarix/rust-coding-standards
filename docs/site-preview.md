@@ -41,7 +41,8 @@ official Rust branding. See [Sources](sources.md) for the inspiration and distin
 The design includes a custom home hero, editorial code illustration, topic cards,
 accessible focus states, dark/light palettes, responsive navigation, and reduced
 motion handling. Navigation, on-page headings and full-text search remain
-Zensical features; no custom JavaScript or hosted dependency was added.
+Zensical features. The homepage registers a read-only guide tool in browsers
+with WebMCP enabled.
 
 The examples use **localhost:8001** to reduce conflicts with other local
 development services. If that port is occupied, use any free loopback port
@@ -65,6 +66,7 @@ first if it is still running in that terminal.
 ```powershell
 .\.venv\Scripts\python.exe tools/verify_standards.py
 .\.venv\Scripts\zensical.exe build
+.\.venv\Scripts\python.exe tools/finalize_site_discovery.py
 .\.venv\Scripts\python.exe tools/verify_standards.py --site
 .\.venv\Scripts\python.exe tools/verify_site_discovery.py
 .\.venv\Scripts\python.exe -m unittest discover -s tools -p "test_*.py"
@@ -76,6 +78,7 @@ first if it is still running in that terminal.
 ```sh
 .venv/bin/python tools/verify_standards.py
 .venv/bin/zensical build
+.venv/bin/python tools/finalize_site_discovery.py
 .venv/bin/python tools/verify_standards.py --site
 .venv/bin/python tools/verify_site_discovery.py
 .venv/bin/python -m unittest discover -s tools -p "test_*.py"
@@ -108,6 +111,20 @@ its cause. Verify the actual deployment and live website; a local or CI
 build passing does not itself confirm public availability. To stop hosting,
 disable the Pages site and reconcile its DNS record so it no longer points
 at an unserved GitHub Pages destination.
+
+## HTTP discovery on Hostinger
+
+The GitHub Pages build serves the Markdown files at their direct URLs.
+The optional Hostinger deployment serves the same validated site files and
+adds two homepage response variants. For that deployment, place
+`deploy/hostinger/.htaccess` and `deploy/hostinger/index.php` beside the
+generated `index.html` and `index.md` in the dedicated RCS document root.
+Include the generated `.well-known/mcp/server-card.json` in the upload.
+
+The root serves HTML by default and Markdown for `Accept: text/markdown`.
+Both variants advertise the Markdown alternate and `llms.txt` in a `Link`
+header. Verify the two content types and `Vary: Accept` through the CDN
+before switching traffic.
 
 ## Search discovery and submissions
 
