@@ -84,6 +84,11 @@ The optional Cloudflare Worker transport is still tested but **undeployed**;
 its separate cost and release gate remains in effect. Production deployment and
 OpenAI directory publication are independently authorized steps.
 
+## Sponsorship
+
+You can support ongoing development, maintenance, testing, and documentation
+through [GitHub Sponsors](https://github.com/sponsors/zevarix).
+
 ## Documentation
 
 - [Documentation website](https://rcs.zevarix.com/)
