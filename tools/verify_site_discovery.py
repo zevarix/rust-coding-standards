@@ -93,6 +93,9 @@ class PageHead(HTMLParser):
 
 def check_homepage(site: Path, head: PageHead) -> list[str]:
     problems: list[str] = []
+    for url in ("https://www.pederklockmann.com/", "https://zevarix.com/"):
+        if url not in head.links:
+            problems.append(f"Homepage missing public attribution link: {url}")
     for path in ("about/", "contact/", "privacy/", "terms/"):
         if SITE_URL + path not in head.links:
             problems.append(f"Homepage must link to /{path}")
@@ -107,6 +110,8 @@ def check_homepage(site: Path, head: PageHead) -> list[str]:
                 problems.append(f"Missing or incomplete JSON-LD {name}")
         if not graph["Organization"].get("sameAs") or not graph["Person"].get("sameAs"):
             problems.append("Missing public identity profiles in JSON-LD")
+        if "https://www.pederklockmann.com/" not in graph["Person"].get("sameAs", []):
+            problems.append("Missing personal portfolio in publisher identity")
         if not graph["Person"].get("contactPoint", {}).get("url"):
             problems.append("Missing structured support contact")
     except (json.JSONDecodeError, KeyError, TypeError) as exc:

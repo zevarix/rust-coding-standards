@@ -6,8 +6,8 @@ description: Who maintains Zevarix RCS, what the project covers, and how teams a
 # About the Rust Coding Standards
 
 Rust Coding Standards (RCS) is a set of practical rules for humans and AI agents
-who write and review Rust. Peder Klockmann (Zevarix) maintains the project and
-publishes the [rulebook](standards.md) and its [read-only MCP service](skills.md#read-only-mcp-rule-retrieval-live)
+who write and review Rust. [Peder Klockmann (Zevarix)](https://www.pederklockmann.com/)
+maintains the project and publishes the [rulebook](standards.md) and its [read-only MCP service](skills.md#read-only-mcp-rule-retrieval-live)
 as an individual developer.
 
 Each rule gives its scope, examples, and ways to verify the behavior it asks for.
