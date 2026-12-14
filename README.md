@@ -13,7 +13,9 @@ For a focused review of generated code, see [Anti AI Slop Rust](https://rcs.zeva
 ## Quickstart
 
 For a code review, open the [standards index](docs/standards.md) and follow the
-[review guide](docs/review-guide.md) to select the rules relevant to your change.
+[review guide](docs/review-guide.md) to select the rules relevant to your change. Start with the
+[practical review checklist](https://rcs.zevarix.com/ai-rust-code-quality/#a-reusable-rust-review-checklist)
+when you need to evaluate a generated patch without weakening correctness or safety.
 
 To install the two Rust skills, run this from the project that should receive
 them, using Node.js/npm supported by the [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md):

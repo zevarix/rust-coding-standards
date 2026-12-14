@@ -6,7 +6,9 @@ site_description: Practical Rust coding standards for correct, fast, maintainabl
 repo_name: zevarix/rust-coding-standards
 repo_url: https://github.com/zevarix/rust-coding-standards
 edit_uri: edit/main/docs/
-copyright: Copyright (c) 2026 Peder Klockmann (Zevarix) · Open rules MIT OR Apache-2.0 · Forge theme rights reserved
+copyright: >-
+  Copyright (c) 2026 <a href="https://www.pederklockmann.com/">Peder Klockmann</a> (Zevarix) ·
+  <a href="https://zevarix.com/">Zevarix Studios</a> · Open rules MIT OR Apache-2.0 · Forge theme rights reserved
 
 docs_dir: docs
 site_dir: site

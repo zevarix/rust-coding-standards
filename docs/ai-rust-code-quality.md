@@ -51,6 +51,59 @@ let digest = inspected.digest;
 
 The review question is not "how can we delete more checks?" It is **"what does this check establish, and can we prove it without repeated full work?"**
 
+## Worked review: repeated work is not the same as repeated safety checks
+
+Consider an illustrative batch action that needs two properties of a verified
+input. The helper reads the whole input each time. The review starts with the
+call path, not with the number of lines in the helper.
+
+| Review evidence | What to establish |
+| --- | --- |
+| Workload | Each item is inspected to obtain its length and digest. |
+| Current cost | Two full input passes per item, if each call actually reads the complete input. |
+| Proposed change | Obtain both properties from one qualified observation. |
+| Safety boundary | Reuse is limited to the same protected input and observation. A later mutable-path operation still needs fresh identity evidence. |
+| Acceptance | Preserve the length, digest, error results, and required recovery checks. Measure full reads and elapsed time on comparable workloads. |
+
+For example, if 1,000 items are each fully read twice, that is 2,000 full
+reads. If both observations can legitimately be combined, the revised
+operation performs 1,000 full reads. This is a reduction in the number of
+passes, **not a measured twofold speedup**. File sizes, cache behavior,
+storage latency and other work affect elapsed time.
+
+Write the review finding with the exact applicable rule
+([RCS-PERF-001](rules/performance.md#rcs-perf-001--review-work-across-call-paths)),
+the actual call chain, the evidence that the two observations can be shared,
+and the behavior that must remain unchanged. If the input can change between
+those observations, the reuse proposal needs a different proof or must be
+rejected. The [review guide](review-guide.md#classify-a-finding-with-evidence)
+explains how to record findings without turning an unverified suspicion into
+a defect.
+
+## A reusable Rust review checklist
+
+Before accepting a proposed correction, answer these questions against the
+actual patch, not a model's summary.
+
+- **Correctness:** Which positive and negative cases prove the promised output
+  and error behavior? See [behavioral coverage](rules/testing.md#rcs-test-004--verify-consequential-behavior-not-only-execution).
+- **Safety:** Which checks protect identities, mutable state and completed
+  effects? Preserve them unless the replacement proves the same required facts.
+  See [filesystem identity and recovery](rules/mutable-effects.md).
+- **Efficiency:** Which expensive calls have been removed or combined, and why
+  is reuse valid? Count the complete action path, including nested helpers.
+- **Simplicity:** Does the proposed abstraction remove a real responsibility
+  or merely relocate code? Prefer the simpler contract that satisfies the
+  owning project's requirements.
+- **Verification:** Record the exact reviewed revision, actual test results,
+  comparable performance samples where needed, and untested cases. Use the
+  [measurement guide](performance/measurement.md) to distinguish an observed
+  improvement from an unsupported performance claim.
+
+Apply the checklist according to the project's
+[adoption scope](adoption.md) and the failure cost of the changed behavior.
+It is a review aid, not an additional mandatory rule set.
+
 ## Design for performance before profiling
 
 Before introducing a worker pool, cache, adapter hierarchy or elaborate type wrapper, ask whether a simpler algorithm avoids the bottleneck entirely. Trace the *whole action*, not just the changed function: a supposedly cheap helper can trigger disk scans, decompression, database writes, synchronization or repeated hashing.
